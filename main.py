@@ -88,7 +88,7 @@ def sr(z,al,be,pl,qu,lf,s):
  bs=-Z-1;bm=mv[0];a0=al
  for i,m in enumerate(mv):
   mk(m);u=qu+1
-  if i>=3 and z>=3 and not m[1]:
+  if i>=2 and z>=3 and not m[1]:
    v=-sr(z-2,-be,-al,pl+1,u,lf-1,-s)
    if v>al:v=-sr(z-1,-be,-al,pl+1,u,lf-1,-s)
   else:v=-sr(z-1,-be,-al,pl+1,0 if m[1]else u,lf-1,-s)
@@ -140,5 +140,5 @@ while 1:
  if g["status"][0]=="d":break
  while g["status"][0]=="y":
   sp(g["position"]);lg=[pm(m)for m in g["legal_moves"]]
-  m=rt(lg,12000,g["plies"])
+  m=rt(lg,15000,g["plies"])
   g=ps("/move",{"game":g["game"],"move":"".join(map(sn,m[0]))})

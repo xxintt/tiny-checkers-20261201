@@ -16,8 +16,13 @@ node budget (never a clock, so replays play the same moves):
   (man 100, king 130, house-style PSTs, endgame trade term)
 - transposition table, killer moves, history heuristic, capture-first
   ordering with MVV-LVA-ish values, quiescence through forced captures
-- late-move reductions; node budget scaled down in dead endgames so the
-  360 s trial clock is never the thing that decides a game
+- late-move reductions from the 3rd move on; node budget 15,000 per root
+  iteration (up from 12,000: the trial clock had ~120 s spare, and the
+  extra nodes buy about one more ply), scaled down in dead endgames so
+  the 360 s trial clock is never the thing that decides a game
+
+Practice trials (kit grader): mean Elo 1323 over trials 0/1/2 (was 1269),
+grade-local Elo 1251 (was 1178), 0 model calls.
 
 One file, no other repo files read, no model calls, no randomness.
 
